@@ -313,8 +313,9 @@ img { display: block; max-width: 100%; }
 }
 .project-detail { margin-top: 1rem; }
 .project-detail h1 {
-  font-size: clamp(3.55rem, 6.8vw, 7.5rem);
+  font-size: clamp(2.5rem, 5vw, 7.5rem);
   letter-spacing: -.025em;
+  line-height: 1;
   overflow-wrap: anywhere;
 }
 .project-sections {
@@ -343,10 +344,17 @@ img { display: block; max-width: 100%; }
 }
 .project-overview:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .project-detail-header {
+  min-inline-size: 0;
+  container-type: inline-size;
   padding: clamp(1.15rem, 3vw, 2.5rem);
   border: 1px solid #51435d;
   border-top: .22rem solid var(--lime);
   background: linear-gradient(135deg, #352640, var(--panel) 71%);
+}
+.project-detail-header h1 {
+  font-size: clamp(2.5rem, 21cqi, 7.5rem);
+  padding-inline-end: .14em;
+  text-wrap: balance;
 }
 .project-detail-header .project-description { max-width: 42ch; }
 .project-writeup {
@@ -550,6 +558,7 @@ a.award-title { color: var(--lime); }
 .lightbox-inner { padding: clamp(.75rem, 2.5vw, 1.5rem); }
 .lightbox-bar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
 .lightbox-bar h2 { font-size: clamp(1.7rem, 4.5vw, 3.2rem); }
+#lightbox-title { min-inline-size: 0; line-height: 1; overflow-wrap: anywhere; }
 .lightbox-bar .icon-button { flex-shrink: 0; }
 .about-bio, .about-games p { color: var(--muted); }
 .about-bio p + p { margin-top: .85rem; }
