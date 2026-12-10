@@ -135,8 +135,14 @@ img { display: block; max-width: 100%; }
   background: #231a32;
 }
 .hero-visual, .hero-shade { position: absolute; inset: 0; }
-.hero-visual { left: 13%; z-index: -2; }
-.hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; }
+.hero-visual { z-index: -2; }
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-image-position, center);
+  opacity: var(--hero-image-opacity, .52);
+}
 .hero-shade {
   z-index: -1;
   background:
@@ -525,8 +531,16 @@ img { display: block; max-width: 100%; }
 .resume-preview summary { width: fit-content; color: var(--lime); cursor: pointer; }
 .resume-preview summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
 .resume-preview pre { margin-block: .75rem 1rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.resume-preview pre a { color: var(--lime); }
 .resume-preview-pages { display: grid; gap: .85rem; }
+.resume-preview-page { position: relative; }
 .resume-preview-pages img { width: 100%; height: auto; background: white; }
+.resume-preview-link { position: absolute; cursor: pointer; }
+.resume-preview-link:hover, .resume-preview-link:focus-visible {
+  outline: 2px solid #42304e;
+  outline-offset: 1px;
+  background: #42304e24;
+}
 .breakdown-list { display: grid; gap: 1rem; padding: 0; list-style: none; }
 .breakdown-entry { border-top: 1px solid var(--line); padding-top: 1rem; }
 .breakdown-entry h3 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); }
@@ -568,7 +582,6 @@ img { display: block; max-width: 100%; }
 @keyframes loader-exit { to { opacity: 0; visibility: hidden; } }
 
 @media (max-width: 51rem) {
-  .hero-visual { left: 3%; }
   .hero-shade {
     background: linear-gradient(0deg, #15121c 0%, transparent 36%),
       linear-gradient(90deg, #17121f 0%, #1a1523dc 20%, #1a15235e 58%, transparent 100%);
@@ -585,8 +598,6 @@ img { display: block; max-width: 100%; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; width: 100%; }
   .site-header nav a { padding-block: .65rem; }
   .hero { min-height: 0; }
-  .hero-visual { left: 0; }
-  .hero-visual img { object-position: 62% center; }
   .hero-inner { padding-block: 4.5rem 1.4rem; }
   .hero-shade {
     background: linear-gradient(0deg, #15121c 0%, #15121cdd 26%, #1a152344 76%, #15121c55 100%),

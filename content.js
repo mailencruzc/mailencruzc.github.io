@@ -16,7 +16,22 @@ window.portfolio = {
       placeholder: false,
       previewPages: ["./assets/MailenCruz_Resume_preview.webp"],
       previewText: "./assets/MailenCruz_Resume_preview.txt",
+      // Bounds are left, top, width, and height as percentages of the page image.
+      previewLinks: [
+        { page: 1, bounds: [40.3124, 13.9811, 28.5357, 1.7423], label: "ArtStation portfolio", text: "https://mailencruz.artstation.com/", url: "https://mailencruz.artstation.com/" },
+        { page: 1, bounds: [24.4257, 16.3931, 17.8138, 1.5971], label: "Email Mailen Cruz", text: "mail3n.cruz@gmail.com", url: "mailto:mail3n.cruz@gmail.com" },
+        { page: 1, bounds: [50.849, 16.3931, 30.5609, 1.5971], label: "LinkedIn profile", text: "https://www.linkedin.com/in/mailen-cruz/", url: "https://www.linkedin.com/in/mailen-cruz/" },
+        { page: 1, bounds: [23.6859, 37.431, 7.1336, 1.5971], label: "Dragon Kisser on Steam", text: "On Steam", url: "https://store.steampowered.com/app/4681880/Dragon_Kisser/" },
+        { page: 1, bounds: [11.7647, 39.2677, 41.1726, 1.5971], label: "Rookies Award entry", text: "Rookies Award 2026 - Game of the Year - Draft Selection", url: "https://www.therookies.co/entries/48432" },
+      ],
     },
+  },
+
+  // Use an image in assets/images. Opacity ranges from 0 (hidden) to 1 (solid).
+  heroBackground: {
+    src: "./assets/images/citadel.webp",
+    opacity: 0.52,
+    position: "center 48%",
   },
 
   // Paste a YouTube or Vimeo link, or use a local MP4 or WebM path.

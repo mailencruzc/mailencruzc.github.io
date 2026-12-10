@@ -1,6 +1,6 @@
 "use strict";
 
-const { profile, demoReel, projects, videos, archive } = window.portfolio;
+const { profile, heroBackground, demoReel, projects, videos, archive } = window.portfolio;
 const disciplineLabels = { environment: "Environment Art", technical: "Tech Art" };
 
 function element(tag, className, text) {
@@ -332,10 +332,15 @@ function renderVideo(entry) {
   return card;
 }
 
+function renderHeroBackground() {
+  if (!heroBackground?.src) return;
+  const visual = document.getElementById("hero-visual");
+  visual.style.setProperty("--hero-image-opacity", heroBackground.opacity ?? 0.52);
+  if (heroBackground.position) visual.style.setProperty("--hero-image-position", heroBackground.position);
+  visual.append(artwork({ src: heroBackground.src, alt: "" }, true));
+}
+
 function renderReel() {
-  if (demoReel.poster) {
-    document.getElementById("hero-visual").append(artwork({ src: demoReel.poster, alt: "" }, true));
-  }
   document.getElementById("reel-title").textContent = demoReel.title;
   const player = document.getElementById("reel-player");
   const media = renderVideoMedia(demoReel, "Watch demo reel");
@@ -406,8 +411,40 @@ function renderBreakdown() {
   overlay.addEventListener("close", () => button.focus());
 }
 
+function renderResumeText(container, text, links) {
+  const matches = links.filter((entry) => entry.text)
+    .map((entry) => ({ ...entry, start: text.indexOf(entry.text) }))
+    .filter((entry) => entry.start >= 0)
+    .sort((a, b) => a.start - b.start);
+  container.replaceChildren();
+  let cursor = 0;
+  for (const entry of matches) {
+    if (entry.start < cursor) continue;
+    const anchor = element("a", "", entry.text);
+    anchor.href = entry.url;
+    container.append(text.slice(cursor, entry.start), anchor);
+    cursor = entry.start + entry.text.length;
+  }
+  container.append(text.slice(cursor));
+}
+
+function renderResumePage(src, pageNumber, totalPages, links) {
+  const page = element("div", "resume-preview-page");
+  page.append(artwork({ src, alt: `Résumé page ${pageNumber} of ${totalPages}` }));
+  for (const entry of links) {
+    if (entry.page !== pageNumber) continue;
+    const [left, top, width, height] = entry.bounds;
+    const anchor = element("a", "resume-preview-link");
+    anchor.href = entry.url;
+    anchor.setAttribute("aria-label", entry.label);
+    Object.assign(anchor.style, { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` });
+    page.append(anchor);
+  }
+  return page;
+}
+
 function renderResume() {
-  const { file, placeholder, previewPages, previewText } = profile.resume;
+  const { file, placeholder, previewPages, previewText, previewLinks = [] } = profile.resume;
   const download = document.getElementById("resume-link");
   const note = document.getElementById("resume-note");
   download.href = file;
@@ -426,7 +463,7 @@ function renderResume() {
       try {
         const response = await fetch(previewText);
         if (!response.ok) throw new Error("Résumé text could not be loaded");
-        text.textContent = await response.text();
+        renderResumeText(text, await response.text(), previewLinks);
       } catch {
         text.textContent = "Résumé text is unavailable.";
       }
@@ -436,7 +473,7 @@ function renderResume() {
   button.addEventListener("click", () => {
     if (!pages.childElementCount) {
       previewPages.forEach((src, index) => {
-        pages.append(artwork({ src, alt: `Résumé page ${index + 1} of ${previewPages.length}` }));
+        pages.append(renderResumePage(src, index + 1, previewPages.length, previewLinks));
       });
     }
     preview.showModal();
@@ -462,6 +499,7 @@ function renderHome() {
   renderResume();
   document.getElementById("projects").append(...projects.map(renderProject));
   renderPersonalArchive();
+  renderHeroBackground();
   renderReel();
   renderBreakdown();
   if (!document.getElementById("footage").hidden) renderFootage();
