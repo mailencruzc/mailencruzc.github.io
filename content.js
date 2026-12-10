@@ -6,6 +6,10 @@ window.portfolio = {
     name: "Mailen Cruz",
     role: "Game Environment Artist & Technical Artist",
     intro: "I am here to tell stories through spaces and leave behind traces of life scattered around to help you immerse yourself inside narrative.",
+    about: {
+      bio: "", // Add your full bio here. Use \n\n to separate paragraphs.
+      games: [], // Add your favorite games as a list of titles.
+    },
     email: "mail3n.cruz@gmail.com",
     socials: [
       { name: "ArtStation", url: "https://www.artstation.com/mailencruz" },
@@ -94,6 +98,7 @@ window.portfolio = {
     {
       id: "dragon-kisser",
       title: "Dragon Kisser",
+      featured: true,
       category: "Shipped action RPG",
       disciplines: [],
       description: "A shipped action RPG. Project images, environment art credits, and a breakdown can be added here.",
@@ -120,6 +125,18 @@ window.portfolio = {
           placeholder: true,
         },
       ],
+    },
+    {
+      id: "scuttle",
+      title: "Scuttle",
+      featured: true,
+      disciplines: ["environment"],
+      description: "I modeled and textured rocks and plants and contributed to the environment layout.",
+      tools: ["Maya", "Houdini", "Substance Painter", "Unreal Engine"],
+      link: { label: "Watch on Vimeo", url: "https://vimeo.com/1121654227" },
+      video: { title: "Scuttle project video", url: "https://vimeo.com/1121654227" },
+      writeup: [],
+      images: [],
     },
     {
       id: "project-02",

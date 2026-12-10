@@ -152,11 +152,14 @@ img { display: block; max-width: 100%; }
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(17.5rem, 1fr) minmax(0, 2.2fr);
+  grid-template-areas: "identity reel" "copy reel";
+  align-content: center;
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 3rem);
+  gap: 1.4rem clamp(1.25rem, 3vw, 3rem);
   padding-block: clamp(3rem, 6vw, 6rem) 2.4rem;
 }
-.hero-copy { max-width: 37rem; }
+.hero-identity { grid-area: identity; align-self: end; }
+.hero-copy { grid-area: copy; align-self: start; max-width: 37rem; }
 .eyebrow, .category, .image-label, .placeholder-label {
   font: 500 .74rem/1.4 var(--mono);
   letter-spacing: .09em;
@@ -175,7 +178,7 @@ img { display: block; max-width: 100%; }
   line-height: .73;
   letter-spacing: -.033em;
   max-width: 6ch;
-  margin: 1.15rem 0 1.6rem -.045em;
+  margin: 1.15rem 0 0 -.045em;
   padding-right: .05em;
 }
 .hero-intro { max-width: 25rem; color: #efe7f2; font-size: clamp(.96rem, 1.45vw, 1.1rem); }
@@ -193,9 +196,13 @@ img { display: block; max-width: 100%; }
   transition: background-color .18s, color .18s;
 }
 .action > span { font-size: 1.15rem; line-height: .8; }
-.action-primary { margin-top: 1.65rem; background: var(--lime); color: var(--ink); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
+.action-primary { background: var(--lime); color: var(--ink); }
 .action-primary:hover { background: #f1ffae; }
+.about-button { border: 1px solid #837390; background: #17121f; color: var(--text); cursor: pointer; }
+.about-button:hover { border-color: var(--lime); color: var(--lime); }
 .hero-reel {
+  grid-area: reel;
   min-width: 0;
   padding: clamp(.55rem, 1.35vw, 1rem);
   background: #17121fef;
@@ -267,7 +274,11 @@ img { display: block; max-width: 100%; }
 }
 .section-heading p { color: var(--muted); }
 .heading-mark { color: var(--lime); font-size: clamp(1.4rem, 3vw, 2.35rem); line-height: 1; }
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.featured-section { padding-bottom: clamp(2rem, 4vw, 3.75rem); }
+.featured-section:not([hidden]) + .work-section { padding-top: clamp(2rem, 4vw, 3.75rem); }
+.projects, .featured-projects { display: grid; gap: 1.1rem; }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-card {
   display: grid;
   align-content: start;
@@ -276,13 +287,9 @@ img { display: block; max-width: 100%; }
   background: var(--panel);
   border: 1px solid var(--line);
 }
-.project-card:first-child {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(15rem, .68fr) minmax(0, 1.32fr);
-  gap: clamp(1.1rem, 3.6vw, 3.4rem);
-  padding: clamp(1rem, 2.3vw, 2rem);
-}
-.project-card:not(:first-child) h3 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.project-card h3 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.featured-card { gap: .9rem; }
+.featured-card h3 { font-size: clamp(2.4rem, 4.3vw, 4.2rem); }
 .project-copy { align-self: center; padding: .35rem .25rem .6rem; }
 .category { color: var(--lime); margin-bottom: .65rem; }
 .project-description { color: var(--muted); max-width: 41ch; margin-top: .9rem; }
@@ -370,6 +377,7 @@ img { display: block; max-width: 100%; }
 .project-gallery-header h2 { font-size: clamp(1.6rem, 3vw, 2.65rem); }
 .project-gallery-header p { color: var(--muted); font: 500 .75rem/1.35 var(--mono); }
 .project-detail-gallery .image-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.project-detail-gallery .video-frame + .image-grid { margin-top: .65rem; }
 .project-detail-gallery .image-tile:first-child img { aspect-ratio: 2 / 1; }
 .discipline-tags {
   display: flex;
@@ -466,6 +474,9 @@ img { display: block; max-width: 100%; }
   font-size: .95rem;
 }
 
+.archive-section { padding-block: clamp(2.25rem, 4vw, 4rem); }
+.archive-section .section-heading { padding-bottom: .8rem; margin-bottom: 1rem; }
+.archive-section h2 { font-size: clamp(2.7rem, 4.5vw, 4.25rem); }
 .archive-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
 .archive-filter label { position: relative; }
 .archive-filter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -484,11 +495,13 @@ img { display: block; max-width: 100%; }
 .archive-filter input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: 3px; }
 .archive-filter label:hover span { border-color: var(--lime); }
 #archive-status { color: var(--muted); }
-.archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 52rem; }
 .archive-card { background: var(--panel); border: 1px solid var(--line); min-width: 0; }
 .archive-card .image-tile { border-width: 0 0 1px; }
-.archive-copy { padding: 1.15rem 1.2rem 1.35rem; }
-.archive-copy h3 { font-size: clamp(2rem, 3.7vw, 3.55rem); }
+.archive-card > .image-tile img { aspect-ratio: 2.55 / 1; }
+.archive-copy { padding: .8rem .95rem 1rem; }
+.archive-copy h3 { font-size: clamp(1.85rem, 2.7vw, 2.6rem); }
+.archive-copy .project-description { margin-top: .55rem; }
 .archive-card .extra-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: 0 1rem 1rem; }
 
 .resume-section { color-scheme: light; background: var(--lime); color: var(--ink); padding-block: clamp(2.3rem, 5vw, 4rem); }
@@ -509,7 +522,7 @@ img { display: block; max-width: 100%; }
 .footer-inner a:hover { color: var(--lime); }
 .noscript { padding-block: 1rem; }
 
-.lightbox, .reel-breakdown, .resume-preview {
+.lightbox, .reel-breakdown, .about-dialog, .resume-preview {
   background: #211a29;
   color: var(--text);
   border: 1px solid #645573;
@@ -519,13 +532,18 @@ img { display: block; max-width: 100%; }
   max-height: calc(100% - 1.25rem);
   width: min(75rem, calc(100% - 1.25rem));
 }
-.reel-breakdown { width: min(44rem, calc(100% - 1.25rem)); }
+.reel-breakdown, .about-dialog { width: min(44rem, calc(100% - 1.25rem)); }
 .resume-preview { width: min(52rem, calc(100% - 1.25rem)); }
-.lightbox::backdrop, .reel-breakdown::backdrop, .resume-preview::backdrop { background: #0d0a12e8; }
+.lightbox::backdrop, .reel-breakdown::backdrop, .about-dialog::backdrop, .resume-preview::backdrop { background: #0d0a12e8; }
 .lightbox-inner { padding: clamp(.75rem, 2.5vw, 1.5rem); }
 .lightbox-bar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
 .lightbox-bar h2 { font-size: clamp(1.7rem, 4.5vw, 3.2rem); }
 .lightbox-bar .icon-button { flex-shrink: 0; }
+.about-bio, .about-games p { color: var(--muted); }
+.about-bio p + p { margin-top: .85rem; }
+.about-games { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.about-games h3 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); }
+.about-games p { margin-top: .65rem; }
 .resume-preview .lightbox-bar { position: sticky; top: 0; z-index: 1; padding-block: .4rem; background: #211a29; }
 .resume-preview details { margin-bottom: .85rem; }
 .resume-preview summary { width: fit-content; color: var(--lime); cursor: pointer; }
@@ -586,7 +604,11 @@ img { display: block; max-width: 100%; }
     background: linear-gradient(0deg, #15121c 0%, transparent 36%),
       linear-gradient(90deg, #17121f 0%, #1a1523dc 20%, #1a15235e 58%, transparent 100%);
   }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "identity" "reel" "copy";
+    gap: 1.4rem;
+  }
   .hero-reel { margin-inline: calc(var(--space) / -2); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-overview { grid-template-columns: minmax(0, 1fr); }
@@ -604,7 +626,7 @@ img { display: block; max-width: 100%; }
       linear-gradient(90deg, #17121fdb 0%, #1a152321 100%);
   }
   .hero h1 { font-size: clamp(4.4rem, 15vw, 7rem); }
-  .projects, .project-card:first-child, .archive-grid { grid-template-columns: minmax(0, 1fr); }
+  .projects, .featured-projects, .archive-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 26rem) {
   .lightbox-stage { grid-template-columns: 1fr 1fr; }

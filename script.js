@@ -154,15 +154,32 @@ function projectGallery(project, className) {
 }
 
 function renderProject(project) {
-  const card = element("article", "project-card");
+  const card = element("article", project.featured ? "project-card featured-card" : "project-card");
   const copy = projectCopy(project, "project-copy");
   const url = `./project.html?project=${encodeURIComponent(project.id)}`;
   const detailsLink = link("View project", url, "project-open", "→");
   detailsLink.setAttribute("aria-label", `View project: ${project.title}`);
   if (project.link) copy.querySelector(".external-link").before(detailsLink);
   else copy.append(detailsLink);
-  card.append(copy, projectGallery(project, "image-grid"));
+  card.append(copy);
+  if (project.featured) {
+    const video = project.video && renderVideoMedia(project.video);
+    if (video) card.prepend(video);
+    else if (project.images?.length) card.prepend(artworkButton(project, 0));
+  } else if (project.images?.length) {
+    card.append(projectGallery(project, "image-grid"));
+  }
   return card;
+}
+
+function renderWork() {
+  const featured = document.getElementById("featured-projects");
+  const selected = document.getElementById("projects");
+  for (const project of projects) {
+    (project.featured ? featured : selected).append(renderProject(project));
+  }
+  featured.closest("section").hidden = featured.childElementCount === 0;
+  selected.closest("section").hidden = selected.childElementCount === 0;
 }
 
 function renderArchive(project) {
@@ -218,6 +235,10 @@ function renderProjectPage(container) {
   }
 
   document.title = `${project.title} — ${profile.name}`;
+  if (project.featured) {
+    document.querySelector(".project-back").href = "./index.html#featured-work";
+    document.getElementById("project-back-label").textContent = "Back to Shipped & Featured";
+  }
   const overview = element("section", "project-overview");
   overview.id = "overview";
   overview.append(projectCopy(project, "project-detail-header", "h1"));
@@ -225,15 +246,20 @@ function renderProjectPage(container) {
   const navigation = element("nav", "project-sections");
   navigation.setAttribute("aria-label", "Project sections");
   navigation.append(link("Overview", "#overview", "", "↗"));
-  if (project.images.length) {
+  const hasImages = project.images?.length > 0;
+  const video = project.video && renderVideoMedia(project.video);
+  if (hasImages || video) {
     const gallery = element("section", "project-detail-gallery");
     gallery.id = "gallery";
     const header = element("div", "project-gallery-header");
-    header.append(element("h2", "", "Gallery"));
-    if (project.images[0].caption) header.append(element("p", "", project.images[0].caption));
-    gallery.append(header, projectGallery(project, "image-grid"));
+    const title = hasImages ? "Gallery" : "Project video";
+    header.append(element("h2", "", title));
+    if (hasImages && project.images[0].caption) header.append(element("p", "", project.images[0].caption));
+    gallery.append(header);
+    if (video) gallery.append(video);
+    if (hasImages) gallery.append(projectGallery(project, "image-grid"));
     overview.append(gallery);
-    navigation.append(link("Gallery", "#gallery", "", "↗"));
+    navigation.append(link(title, "#gallery", "", "↗"));
   }
   navigation.append(link("Project notes", "#notes", "", "↓"));
   container.append(navigation, overview);
@@ -381,6 +407,16 @@ function renderFootage() {
   videoList.append(empty);
 }
 
+function bindDialog(button, overlay) {
+  button.hidden = false;
+  button.addEventListener("click", () => overlay.showModal());
+  overlay.querySelector("button").addEventListener("click", () => overlay.close());
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) overlay.close();
+  });
+  overlay.addEventListener("close", () => button.focus());
+}
+
 function renderBreakdown() {
   const button = document.getElementById("open-reel-breakdown");
   const overlay = document.getElementById("reel-breakdown");
@@ -402,13 +438,17 @@ function renderBreakdown() {
   } else {
     content.append(element("p", "", "Shot breakdown coming soon."));
   }
-  button.hidden = false;
-  button.addEventListener("click", () => overlay.showModal());
-  overlay.querySelector("button").addEventListener("click", () => overlay.close());
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) overlay.close();
-  });
-  overlay.addEventListener("close", () => button.focus());
+  bindDialog(button, overlay);
+}
+
+function renderAbout() {
+  const { bio, games = [] } = profile.about ?? {};
+  appendParagraphs(document.getElementById("about-bio"), bio?.trim() || profile.intro);
+  const list = games.length
+    ? labeledList(games, "tools", "Favorite games")
+    : element("p", "", "Coming soon.");
+  document.getElementById("about-games").append(list);
+  bindDialog(document.getElementById("open-about"), document.getElementById("about-me"));
 }
 
 function renderResumeText(container, text, links) {
@@ -469,20 +509,14 @@ function renderResume() {
       }
     }, { once: true });
   }
-  button.hidden = false;
   button.addEventListener("click", () => {
     if (!pages.childElementCount) {
       previewPages.forEach((src, index) => {
         pages.append(renderResumePage(src, index + 1, previewPages.length, previewLinks));
       });
     }
-    preview.showModal();
   });
-  preview.querySelector("button").addEventListener("click", () => preview.close());
-  preview.addEventListener("click", (event) => {
-    if (event.target === preview) preview.close();
-  });
-  preview.addEventListener("close", () => button.focus());
+  bindDialog(button, preview);
 }
 
 function renderHome() {
@@ -497,11 +531,12 @@ function renderHome() {
   }
 
   renderResume();
-  document.getElementById("projects").append(...projects.map(renderProject));
+  renderWork();
   renderPersonalArchive();
   renderHeroBackground();
   renderReel();
   renderBreakdown();
+  renderAbout();
   if (!document.getElementById("footage").hidden) renderFootage();
 
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
