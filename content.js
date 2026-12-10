@@ -20,14 +20,20 @@ window.portfolio = {
     url: "https://vimeo.com/1236749383?fl=pl&fe=sh",
     poster: "",
     captions: "", // Optional WebVTT path for a local video.
+    // Add one entry per shot: { time: "00:12", title: "Shot title", description: "What I worked on and who to credit." }
+    breakdown: [],
   },
 
+  // Keep each ID unique and stable. Add writeup entries with a heading and body.
+  // Example: { heading: "My contribution", body: "Describe your role, process, or decisions." }
   projects: [
     {
+      id: "dragon-kisser",
       title: "Dragon Kisser",
       category: "Shipped action RPG",
       description: "A shipped action RPG. Project images, environment art credits, and a breakdown can be added here.",
       tools: [], // Add the tools you used as a list of names.
+      writeup: [],
       link: { label: "View on Steam", url: "https://store.steampowered.com/app/4681880/Dragon_Kisser/" },
       images: [
         {
@@ -51,10 +57,12 @@ window.portfolio = {
       ],
     },
     {
+      id: "project-02",
       title: "Project 02",
       category: "",
       description: "",
       tools: [],
+      writeup: [],
       images: [
         {
           src: "./assets/images/project-alpine.webp",
@@ -65,10 +73,12 @@ window.portfolio = {
       ],
     },
     {
+      id: "project-03",
       title: "Project 03",
       category: "",
       description: "",
       tools: [],
+      writeup: [],
       images: [
         {
           src: "./assets/images/project-terminal.webp",
@@ -79,10 +89,12 @@ window.portfolio = {
       ],
     },
     {
+      id: "project-04",
       title: "Project 04",
       category: "",
       description: "",
       tools: [],
+      writeup: [],
       images: [
         {
           src: "./assets/images/project-desert.webp",
@@ -94,7 +106,7 @@ window.portfolio = {
     },
   ],
 
-  // Add a YouTube or Vimeo link, or a path to a local MP4 or WebM.
+  // Saved for the hidden Footage section. Add a YouTube, Vimeo, MP4, or WebM link.
   // Example entry: { title: "Environment walkthrough", url: "./assets/videos/walkthrough.mp4",
   //   description: "A flythrough of the environment.", captions: "./assets/videos/walkthrough.vtt" }
   videos: [],

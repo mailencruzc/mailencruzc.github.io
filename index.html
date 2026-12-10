@@ -26,7 +26,6 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#footage">Footage</a>
         <a href="#archive">Archive</a>
         <a href="#resume">Résumé</a>
       </nav>
@@ -53,6 +52,9 @@
               <p class="placeholder-label">Reel coming soon</p>
             </div>
           </div>
+          <button id="open-reel-breakdown" class="action breakdown-button" type="button" aria-haspopup="dialog" aria-controls="reel-breakdown" hidden>
+            Reel Breakdown <span aria-hidden="true">↗</span>
+          </button>
         </section>
       </div>
     </section>
@@ -67,7 +69,7 @@
       </div>
     </section>
 
-    <section id="footage" class="section footage-section" aria-labelledby="footage-title">
+    <section id="footage" class="section footage-section" aria-labelledby="footage-title" hidden>
       <div class="wrap">
         <div class="section-heading">
           <h2 id="footage-title">Footage</h2>
@@ -105,7 +107,7 @@
         <ul id="social-links" class="social-links"></ul>
       </div>
     </section>
-    <noscript><p class="noscript wrap">Enable JavaScript to view project images, footage, and the archive. <a href="https://www.artstation.com/mailencruz">Mailen Cruz on ArtStation</a></p></noscript>
+    <noscript><p class="noscript wrap">Enable JavaScript to view projects, the demo reel, and the archive. <a href="https://www.artstation.com/mailencruz">Mailen Cruz on ArtStation</a></p></noscript>
   </main>
 
   <footer class="site-footer">
@@ -114,6 +116,16 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <dialog class="reel-breakdown" id="reel-breakdown" aria-labelledby="breakdown-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <h2 id="breakdown-title">Demo Reel Breakdown</h2>
+        <button class="icon-button" type="button" aria-label="Close reel breakdown" autofocus>×</button>
+      </div>
+      <div id="breakdown-entries"></div>
+    </div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">

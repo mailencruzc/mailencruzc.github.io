@@ -21,22 +21,7 @@ function link(label, url, className, arrow = "↗") {
 for (const node of document.querySelectorAll("[data-profile]")) {
   node.textContent = profile[node.dataset.profile];
 }
-document.title = `${profile.name} — ${profile.role}`;
 document.querySelector(".brand").setAttribute("aria-label", `${profile.name}, home`);
-const email = document.getElementById("email-link");
-email.textContent = profile.email;
-email.href = `mailto:${profile.email}`;
-for (const social of profile.socials) {
-  const item = element("li");
-  item.append(link(social.name, social.url, "external-link"));
-  document.getElementById("social-links").append(item);
-}
-
-const resumeLink = document.getElementById("resume-link");
-const resumeNote = document.getElementById("resume-note");
-resumeLink.href = profile.resume.file;
-resumeNote.hidden = !profile.resume.placeholder;
-if (resumeNote.hidden) resumeLink.removeAttribute("aria-describedby");
 
 const dialog = document.getElementById("lightbox");
 const dialogTitle = document.getElementById("lightbox-title");
@@ -136,10 +121,10 @@ function artworkButton(project, index) {
   return button;
 }
 
-function projectCopy(project, className) {
+function projectCopy(project, className, heading = "h3") {
   const copy = element("div", className);
   if (project.category) copy.append(element("p", "category", project.category));
-  copy.append(element("h3", "", project.title));
+  copy.append(element(heading, "", project.title));
   if (project.description) copy.append(element("p", "project-description", project.description));
   if (project.tools?.length) {
     const tools = element("ul", "tools");
@@ -151,12 +136,21 @@ function projectCopy(project, className) {
   return copy;
 }
 
+function projectGallery(project, className) {
+  const gallery = element("div", className);
+  project.images.forEach((_, index) => gallery.append(artworkButton(project, index)));
+  return gallery;
+}
+
 function renderProject(project) {
   const card = element("article", "project-card");
-  card.append(projectCopy(project, "project-copy"));
-  const gallery = element("div", "image-grid");
-  project.images.forEach((_, index) => gallery.append(artworkButton(project, index)));
-  card.append(gallery);
+  const copy = projectCopy(project, "project-copy");
+  const url = `./project.html?project=${encodeURIComponent(project.id)}`;
+  const detailsLink = link("View project", url, "project-open", "→");
+  detailsLink.setAttribute("aria-label", `View project: ${project.title}`);
+  if (project.link) copy.querySelector(".external-link").before(detailsLink);
+  else copy.append(detailsLink);
+  card.append(copy, projectGallery(project, "image-grid"));
   return card;
 }
 
@@ -174,8 +168,41 @@ function renderArchive(project) {
   return card;
 }
 
-document.getElementById("projects").append(...projects.map(renderProject));
-document.getElementById("archive-items").append(...archive.map(renderArchive));
+function appendParagraphs(container, body) {
+  if (!body) return;
+  for (const paragraph of body.trim().split(/\n\s*\n/)) {
+    if (paragraph) container.append(element("p", "", paragraph));
+  }
+}
+
+function renderProjectPage(container) {
+  const id = new URLSearchParams(window.location.search).get("project");
+  const project = projects.find((item) => item.id === id);
+  if (!project) {
+    container.append(element("h1", "", "Project not found"));
+    return;
+  }
+
+  document.title = `${project.title} — ${profile.name}`;
+  container.append(projectCopy(project, "project-detail-header", "h1"));
+  const writeup = element("section", "project-writeup");
+  if (project.writeup?.length) {
+    for (const entry of project.writeup) {
+      const section = element("div", "project-writeup-entry");
+      section.append(element("h2", "", entry.heading));
+      appendParagraphs(section, entry.body);
+      writeup.append(section);
+    }
+  } else {
+    writeup.append(element("h2", "", "Project notes"), element("p", "", "Project write-up coming soon."));
+  }
+  container.append(writeup);
+  if (project.images.length) {
+    const gallery = element("section", "project-detail-gallery");
+    gallery.append(element("h2", "", "Gallery"), projectGallery(project, "image-grid"));
+    container.append(gallery);
+  }
+}
 
 function getVideoSource(value) {
   try {
@@ -255,27 +282,31 @@ function renderVideo(entry) {
   return card;
 }
 
-if (demoReel.poster) {
-  document.getElementById("hero-visual").append(artwork({ src: demoReel.poster, alt: "" }, true));
-}
-document.getElementById("reel-title").textContent = demoReel.title;
-const reelPlayer = document.getElementById("reel-player");
-const reelMedia = renderVideoMedia(demoReel, "Watch demo reel");
-if (reelMedia?.matches(".video-frame")) {
-  reelPlayer.replaceChildren(reelMedia);
-} else {
+function renderReel() {
+  if (demoReel.poster) {
+    document.getElementById("hero-visual").append(artwork({ src: demoReel.poster, alt: "" }, true));
+  }
+  document.getElementById("reel-title").textContent = demoReel.title;
+  const player = document.getElementById("reel-player");
+  const media = renderVideoMedia(demoReel, "Watch demo reel");
+  if (media?.matches(".video-frame")) {
+    player.replaceChildren(media);
+    return;
+  }
   if (demoReel.poster) {
     const poster = artwork({ src: demoReel.poster, alt: "" }, true);
     poster.className = "reel-poster";
-    reelPlayer.querySelector(".reel-placeholder").prepend(poster);
+    player.querySelector(".reel-placeholder").prepend(poster);
   }
-  if (reelMedia) reelPlayer.querySelector(".placeholder-label").replaceWith(reelMedia);
+  if (media) player.querySelector(".placeholder-label").replaceWith(media);
 }
 
-const videoList = document.getElementById("videos");
-if (videos.length) {
-  videoList.append(...videos.map(renderVideo));
-} else {
+function renderFootage() {
+  const videoList = document.getElementById("videos");
+  if (videos.length) {
+    videoList.append(...videos.map(renderVideo));
+    return;
+  }
   const empty = element("div", "video-empty");
   const mark = element("span", "play-mark", "▶");
   mark.setAttribute("aria-hidden", "true");
@@ -288,10 +319,64 @@ if (videos.length) {
   videoList.append(empty);
 }
 
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const loader = document.getElementById("loader");
-  loader.hidden = false;
-  loader.addEventListener("animationend", (event) => {
-    if (event.target === loader) loader.hidden = true;
+function renderBreakdown() {
+  const button = document.getElementById("open-reel-breakdown");
+  const overlay = document.getElementById("reel-breakdown");
+  const content = document.getElementById("breakdown-entries");
+  if (demoReel.breakdown.length) {
+    const entries = element("ol", "breakdown-list");
+    for (const shot of demoReel.breakdown) {
+      const entry = element("li", "breakdown-entry");
+      if (shot.time) entry.append(element("p", "category", shot.time));
+      entry.append(element("h3", "", shot.title));
+      appendParagraphs(entry, shot.description);
+      entries.append(entry);
+    }
+    content.append(entries);
+  } else {
+    content.append(element("p", "", "Shot breakdown coming soon."));
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => overlay.showModal());
+  overlay.querySelector("button").addEventListener("click", () => overlay.close());
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) overlay.close();
   });
+  overlay.addEventListener("close", () => button.focus());
 }
+
+function renderHome() {
+  document.title = `${profile.name} — ${profile.role}`;
+  const email = document.getElementById("email-link");
+  email.textContent = profile.email;
+  email.href = `mailto:${profile.email}`;
+  for (const social of profile.socials) {
+    const item = element("li");
+    item.append(link(social.name, social.url, "external-link"));
+    document.getElementById("social-links").append(item);
+  }
+
+  const resumeLink = document.getElementById("resume-link");
+  const resumeNote = document.getElementById("resume-note");
+  resumeLink.href = profile.resume.file;
+  resumeNote.hidden = !profile.resume.placeholder;
+  if (resumeNote.hidden) resumeLink.removeAttribute("aria-describedby");
+
+  document.getElementById("projects").append(...projects.map(renderProject));
+  document.getElementById("archive-items").append(...archive.map(renderArchive));
+  renderReel();
+  renderBreakdown();
+  if (!document.getElementById("footage").hidden) renderFootage();
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const loader = document.getElementById("loader");
+    loader.hidden = false;
+    loader.addEventListener("animationend", (event) => {
+      if (event.target === loader) loader.hidden = true;
+    });
+  }
+}
+
+const projectPage = document.getElementById("project-detail");
+if (projectPage) renderProjectPage(projectPage);
+else renderHome();
