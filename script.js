@@ -1,6 +1,7 @@
 "use strict";
 
 const { profile, demoReel, projects, videos, archive } = window.portfolio;
+const disciplineLabels = { environment: "Environment Art", technical: "Tech Art" };
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -125,6 +126,12 @@ function projectCopy(project, className, heading = "h3") {
   const copy = element("div", className);
   if (project.category) copy.append(element("p", "category", project.category));
   copy.append(element(heading, "", project.title));
+  const disciplines = element("ul", "discipline-tags");
+  disciplines.setAttribute("aria-label", "Disciplines");
+  for (const [id, label] of Object.entries(disciplineLabels)) {
+    if (project.disciplines?.includes(id)) disciplines.append(element("li", "", label));
+  }
+  if (disciplines.childElementCount) copy.append(disciplines);
   if (project.description) copy.append(element("p", "project-description", project.description));
   if (project.tools?.length) {
     const tools = element("ul", "tools");
@@ -168,6 +175,29 @@ function renderArchive(project) {
   return card;
 }
 
+function renderPersonalArchive() {
+  const filter = document.getElementById("archive-filter");
+  const status = document.getElementById("archive-status");
+  const cards = archive.map(renderArchive);
+  document.getElementById("archive-items").append(...cards);
+  filter.hidden = false;
+
+  function applyFilter(value) {
+    let count = 0;
+    for (const [index, project] of archive.entries()) {
+      const visible = value === "all" || project.disciplines?.includes(value);
+      cards[index].hidden = !visible;
+      if (visible) count++;
+    }
+    status.classList.toggle("visually-hidden", count > 0);
+    if (count) status.textContent = `${count} ${count === 1 ? "project" : "projects"} shown.`;
+    else status.textContent = value === "all" ? "No personal work yet." : `No ${disciplineLabels[value]} projects yet.`;
+  }
+
+  filter.addEventListener("change", (event) => applyFilter(event.target.value));
+  applyFilter(filter.querySelector("input:checked").value);
+}
+
 function appendParagraphs(container, body) {
   if (!body) return;
   for (const paragraph of body.trim().split(/\n\s*\n/)) {
@@ -184,24 +214,40 @@ function renderProjectPage(container) {
   }
 
   document.title = `${project.title} — ${profile.name}`;
-  container.append(projectCopy(project, "project-detail-header", "h1"));
+  const overview = element("section", "project-overview");
+  overview.id = "overview";
+  overview.append(projectCopy(project, "project-detail-header", "h1"));
+
+  const navigation = element("nav", "project-sections");
+  navigation.setAttribute("aria-label", "Project sections");
+  navigation.append(link("Overview", "#overview", "", "↗"));
+  if (project.images.length) {
+    const gallery = element("section", "project-detail-gallery");
+    gallery.id = "gallery";
+    const header = element("div", "project-gallery-header");
+    header.append(element("h2", "", "Gallery"));
+    if (project.images[0].caption) header.append(element("p", "", project.images[0].caption));
+    gallery.append(header, projectGallery(project, "image-grid"));
+    overview.append(gallery);
+    navigation.append(link("Gallery", "#gallery", "", "↗"));
+  }
+  navigation.append(link("Project notes", "#notes", "", "↓"));
+  container.append(navigation, overview);
+
   const writeup = element("section", "project-writeup");
+  writeup.id = "notes";
+  writeup.append(element("h2", "", "Project notes"));
   if (project.writeup?.length) {
     for (const entry of project.writeup) {
       const section = element("div", "project-writeup-entry");
-      section.append(element("h2", "", entry.heading));
+      section.append(element("h3", "", entry.heading));
       appendParagraphs(section, entry.body);
       writeup.append(section);
     }
   } else {
-    writeup.append(element("h2", "", "Project notes"), element("p", "", "Project write-up coming soon."));
+    writeup.append(element("p", "", "Project write-up coming soon."));
   }
   container.append(writeup);
-  if (project.images.length) {
-    const gallery = element("section", "project-detail-gallery");
-    gallery.append(element("h2", "", "Gallery"), projectGallery(project, "image-grid"));
-    container.append(gallery);
-  }
 }
 
 function getVideoSource(value) {
@@ -363,7 +409,7 @@ function renderHome() {
   if (resumeNote.hidden) resumeLink.removeAttribute("aria-describedby");
 
   document.getElementById("projects").append(...projects.map(renderProject));
-  document.getElementById("archive-items").append(...archive.map(renderArchive));
+  renderPersonalArchive();
   renderReel();
   renderBreakdown();
   if (!document.getElementById("footage").hidden) renderFootage();

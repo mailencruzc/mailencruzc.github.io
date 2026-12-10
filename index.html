@@ -84,6 +84,13 @@
           <h2 id="archive-title">Personal archive</h2>
           <p>Experiments, sketches, and studies.</p>
         </div>
+        <fieldset id="archive-filter" class="archive-filter" hidden>
+          <legend class="visually-hidden">Filter personal work by discipline</legend>
+          <label><input type="radio" name="archive-discipline" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="archive-discipline" value="environment"><span>Environment Art</span></label>
+          <label><input type="radio" name="archive-discipline" value="technical"><span>Tech Art</span></label>
+        </fieldset>
+        <p id="archive-status" class="visually-hidden" role="status"></p>
         <div id="archive-items" class="archive-grid"></div>
       </div>
     </section>

@@ -25,12 +25,14 @@ window.portfolio = {
   },
 
   // Keep each ID unique and stable. Add writeup entries with a heading and body.
+  // Use disciplines: ["environment"], ["technical"], or both to tag a project.
   // Example: { heading: "My contribution", body: "Describe your role, process, or decisions." }
   projects: [
     {
       id: "dragon-kisser",
       title: "Dragon Kisser",
       category: "Shipped action RPG",
+      disciplines: [],
       description: "A shipped action RPG. Project images, environment art credits, and a breakdown can be added here.",
       tools: [], // Add the tools you used as a list of names.
       writeup: [],
@@ -60,6 +62,7 @@ window.portfolio = {
       id: "project-02",
       title: "Project 02",
       category: "",
+      disciplines: ["environment"],
       description: "",
       tools: [],
       writeup: [],
@@ -76,6 +79,7 @@ window.portfolio = {
       id: "project-03",
       title: "Project 03",
       category: "",
+      disciplines: ["environment", "technical"],
       description: "",
       tools: [],
       writeup: [],
@@ -92,6 +96,7 @@ window.portfolio = {
       id: "project-04",
       title: "Project 04",
       category: "",
+      disciplines: ["technical"],
       description: "",
       tools: [],
       writeup: [],
@@ -115,6 +120,7 @@ window.portfolio = {
     {
       title: "After the Rain",
       category: "Lighting study",
+      disciplines: ["technical"],
       description: "An industrial corridor lit by warm fixtures and reflected street light.",
       tools: [],
       images: [
@@ -129,6 +135,7 @@ window.portfolio = {
     {
       title: "Salt Ruins",
       category: "Composition study",
+      disciplines: ["environment"],
       description: "Weathered sandstone arches and long shadows across an arid landscape.",
       tools: [],
       images: [
