@@ -129,6 +129,26 @@ function labeledList(items, className, label) {
   return list;
 }
 
+function renderAwards(awards, heading) {
+  const section = element("section", "awards-section");
+  section.append(element(heading, "awards-heading", "Awards & Badges"));
+  const list = element("ul", "award-list");
+  for (const award of awards) {
+    const item = element("li", "award-item");
+    if (award.image?.src) {
+      item.append(artwork({ src: award.image.src, alt: award.image.alt || "" }));
+    }
+    const details = element("div", "award-details");
+    details.append(award.url ? link(award.title, award.url, "award-title") : element("p", "award-title", award.title));
+    const metadata = [award.issuer, award.year].filter(Boolean).join(" · ");
+    if (metadata) details.append(element("p", "award-meta", metadata));
+    item.append(details);
+    list.append(item);
+  }
+  section.append(list);
+  return section;
+}
+
 function projectCopy(project, className, heading = "h3") {
   const copy = element("div", className);
   if (project.category) copy.append(element("p", "category", project.category));
@@ -163,6 +183,7 @@ function renderProject(project) {
   else copy.append(detailsLink);
   card.append(copy);
   if (project.featured) {
+    if (project.awards?.length) copy.append(renderAwards(project.awards, "h4"));
     const video = project.video && renderVideoMedia(project.video);
     if (video) card.prepend(video);
     else if (project.images?.length) card.prepend(artworkButton(project, 0));
@@ -262,6 +283,7 @@ function renderProjectPage(container) {
     navigation.append(link(title, "#gallery", "", "↗"));
   }
   navigation.append(link("Project notes", "#notes", "", "↓"));
+  if (project.awards?.length) navigation.append(link("Awards & Badges", "#awards", "", "↓"));
   container.append(navigation, overview);
 
   const writeup = element("section", "project-writeup");
@@ -278,6 +300,12 @@ function renderProjectPage(container) {
     writeup.append(element("p", "", "Project write-up coming soon."));
   }
   container.append(writeup);
+  if (project.awards?.length) {
+    const awards = renderAwards(project.awards, "h2");
+    awards.classList.add("project-awards");
+    awards.id = "awards";
+    container.append(awards);
+  }
 }
 
 function getVideoSource(value) {
@@ -414,7 +442,7 @@ function bindDialog(button, overlay) {
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) overlay.close();
   });
-  overlay.addEventListener("close", () => button.focus());
+  overlay.addEventListener("close", () => button.focus({ preventScroll: true }));
 }
 
 function renderBreakdown() {
@@ -442,8 +470,23 @@ function renderBreakdown() {
 }
 
 function renderAbout() {
-  const { bio, games = [] } = profile.about ?? {};
+  const { bio, games = [], images = [], awards = [] } = profile.about ?? {};
   appendParagraphs(document.getElementById("about-bio"), bio?.trim() || profile.intro);
+  if (images.length) {
+    const photos = document.getElementById("about-photos");
+    for (const image of images) {
+      const figure = element("figure");
+      figure.append(artwork(image));
+      if (image.caption) figure.append(element("figcaption", "", image.caption));
+      photos.append(figure);
+    }
+    photos.hidden = false;
+  }
+  if (awards.length) {
+    const recognition = document.getElementById("about-awards");
+    recognition.append(renderAwards(awards, "h3"));
+    recognition.hidden = false;
+  }
   const list = games.length
     ? labeledList(games, "tools", "Favorite games")
     : element("p", "", "Coming soon.");

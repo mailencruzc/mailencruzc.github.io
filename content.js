@@ -9,6 +9,8 @@ window.portfolio = {
     about: {
       bio: "", // Add your full bio here. Use \n\n to separate paragraphs.
       games: [], // Add your favorite games as a list of titles.
+      images: [], // Each image takes src, alt, and optional caption.
+      awards: [], // Each award takes title, with optional issuer, year, url, and image: {src, alt}.
     },
     email: "mail3n.cruz@gmail.com",
     socials: [
@@ -99,6 +101,7 @@ window.portfolio = {
       id: "dragon-kisser",
       title: "Dragon Kisser",
       featured: true,
+      awards: [],
       category: "Shipped action RPG",
       disciplines: [],
       description: "A shipped action RPG. Project images, environment art credits, and a breakdown can be added here.",
@@ -130,6 +133,7 @@ window.portfolio = {
       id: "scuttle",
       title: "Scuttle",
       featured: true,
+      awards: [],
       disciplines: ["environment"],
       description: "I modeled and textured rocks and plants and contributed to the environment layout.",
       tools: ["Maya", "Houdini", "Substance Painter", "Unreal Engine"],
