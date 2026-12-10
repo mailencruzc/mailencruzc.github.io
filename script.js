@@ -309,7 +309,7 @@ function renderVideoMedia(entry, fallbackLabel = "Watch video") {
       iframe.src = source.embed;
       iframe.title = entry.title;
       iframe.loading = "lazy";
-      iframe.allow = "encrypted-media; fullscreen; picture-in-picture";
+      iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
       frame.append(iframe);
@@ -336,6 +336,13 @@ function renderReel() {
   const player = document.getElementById("reel-player");
   const media = renderVideoMedia(demoReel, "Watch demo reel");
   if (media?.matches(".video-frame")) {
+    const iframe = media.querySelector("iframe");
+    if (iframe) {
+      iframe.loading = "eager";
+      if (new URL(iframe.src).hostname === "player.vimeo.com") {
+        document.getElementById("reel-actions").append(link("Watch on Vimeo", demoReel.url, "external-link"));
+      }
+    }
     player.replaceChildren(media);
     return;
   }
