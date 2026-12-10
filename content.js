@@ -17,8 +17,8 @@ window.portfolio = {
   // Paste a YouTube or Vimeo link, or use a local MP4 or WebM path.
   demoReel: {
     title: "Demo reel",
-    url: "",
-    poster: "./assets/images/citadel.webp",
+    url: "https://vimeo.com/1236749383?fl=pl&fe=sh",
+    poster: "",
     captions: "", // Optional WebVTT path for a local video.
   },
 
