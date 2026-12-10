@@ -25,7 +25,7 @@
         <span data-profile="name">Mailen Cruz</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
+        <a href="#work">Portfolio</a>
         <a href="#archive">Archive</a>
         <a href="#resume">Résumé</a>
       </nav>
@@ -70,7 +70,7 @@
       <section id="selected-work" class="section work-section" aria-labelledby="work-title">
         <div class="wrap">
           <div class="section-heading">
-            <h2 id="work-title">Selected work</h2>
+            <h2 id="work-title">Portfolio</h2>
             <span class="heading-mark" aria-hidden="true">✳</span>
           </div>
           <div id="projects" class="projects"></div>
@@ -80,9 +80,16 @@
       <section id="featured-work" class="section featured-section" aria-labelledby="featured-title">
         <div class="wrap">
           <div class="section-heading">
-            <h2 id="featured-title">Shipped &amp; Featured</h2>
+            <h2 id="featured-title">Projects</h2>
             <span class="heading-mark" aria-hidden="true">✳</span>
           </div>
+          <fieldset id="project-type-filter" class="work-filter" hidden>
+            <legend class="visually-hidden">Filter projects by type</legend>
+            <label><input type="radio" name="project-type" value="all" checked><span>All</span></label>
+            <label><input type="radio" name="project-type" value="game"><span>Game</span></label>
+            <label><input type="radio" name="project-type" value="film"><span>Film</span></label>
+          </fieldset>
+          <p id="project-type-status" class="visually-hidden" role="status"></p>
           <div id="featured-projects" class="featured-projects"></div>
         </div>
       </section>
@@ -103,7 +110,7 @@
           <h2 id="archive-title">Personal archive</h2>
           <p>Experiments, sketches, and studies.</p>
         </div>
-        <fieldset id="archive-filter" class="archive-filter" hidden>
+        <fieldset id="archive-filter" class="work-filter" hidden>
           <legend class="visually-hidden">Filter personal work by discipline</legend>
           <label><input type="radio" name="archive-discipline" value="all" checked><span>All</span></label>
           <label><input type="radio" name="archive-discipline" value="environment"><span>Environment Art</span></label>

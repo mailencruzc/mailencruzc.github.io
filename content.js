@@ -94,6 +94,7 @@ window.portfolio = {
   },
 
   // Keep each ID unique and stable. Add writeup entries with a heading and body.
+  // Set featured: true to show a project in Projects and type: "game" or "film" to classify it.
   // Use disciplines: ["environment"], ["technical"], or both to tag a project.
   // Example: { heading: "My contribution", body: "Describe your role, process, or decisions." }
   projects: [
@@ -101,6 +102,7 @@ window.portfolio = {
       id: "dragon-kisser",
       title: "Dragon Kisser",
       featured: true,
+      type: "game",
       awards: [],
       category: "Shipped action RPG",
       disciplines: [],
@@ -133,6 +135,7 @@ window.portfolio = {
       id: "scuttle",
       title: "Scuttle",
       featured: true,
+      type: "", // Choose "game" or "film". An empty type appears under All.
       awards: [],
       disciplines: ["environment"],
       description: "I modeled and textured rocks and plants and contributed to the environment layout.",

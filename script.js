@@ -2,6 +2,7 @@
 
 const { profile, heroBackground, demoReel, projects, videos, archive } = window.portfolio;
 const disciplineLabels = { environment: "Environment Art", technical: "Tech Art" };
+const projectTypeLabels = { game: "Game", film: "Film" };
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -153,12 +154,12 @@ function projectCopy(project, className, heading = "h3") {
   const copy = element("div", className);
   if (project.category) copy.append(element("p", "category", project.category));
   copy.append(element(heading, "", project.title));
-  const disciplines = element("ul", "discipline-tags");
-  disciplines.setAttribute("aria-label", "Disciplines");
-  for (const [id, label] of Object.entries(disciplineLabels)) {
-    if (project.disciplines?.includes(id)) disciplines.append(element("li", "", label));
-  }
-  if (disciplines.childElementCount) copy.append(disciplines);
+  const tags = Object.entries(disciplineLabels)
+    .filter(([id]) => project.disciplines?.includes(id))
+    .map(([, label]) => label);
+  const projectType = projectTypeLabels[project.type];
+  if (projectType) tags.unshift(projectType);
+  if (tags.length) copy.append(labeledList(tags, "discipline-tags", projectType ? "Project tags" : "Disciplines"));
   if (project.description) copy.append(element("p", "project-description", project.description));
   if (project.tools?.length) {
     copy.append(labeledList(project.tools, "tools", "Tools used"));
@@ -196,11 +197,17 @@ function renderProject(project) {
 function renderWork() {
   const featured = document.getElementById("featured-projects");
   const selected = document.getElementById("projects");
-  for (const project of projects) {
-    (project.featured ? featured : selected).append(renderProject(project));
-  }
-  featured.closest("section").hidden = featured.childElementCount === 0;
+  const featuredProjects = projects.filter((project) => project.featured);
+  const cards = featuredProjects.map(renderProject);
+  featured.append(...cards);
+  selected.append(...projects.filter((project) => !project.featured).map(renderProject));
+  featured.closest("section").hidden = cards.length === 0;
   selected.closest("section").hidden = selected.childElementCount === 0;
+  if (cards.length) {
+    bindCardFilter("project-type-filter", "project-type-status", cards,
+      (index, value) => featuredProjects[index].type === value,
+      (value) => value === "all" ? "No projects yet." : `No ${value} projects yet.`);
+  }
 }
 
 function renderArchive(project) {
@@ -217,27 +224,33 @@ function renderArchive(project) {
   return card;
 }
 
-function renderPersonalArchive() {
-  const filter = document.getElementById("archive-filter");
-  const status = document.getElementById("archive-status");
-  const cards = archive.map(renderArchive);
-  document.getElementById("archive-items").append(...cards);
+function bindCardFilter(filterId, statusId, cards, matches, emptyMessage) {
+  const filter = document.getElementById(filterId);
+  const status = document.getElementById(statusId);
   filter.hidden = false;
 
   function applyFilter(value) {
     let count = 0;
-    for (const [index, project] of archive.entries()) {
-      const visible = value === "all" || project.disciplines?.includes(value);
-      cards[index].hidden = !visible;
+    for (const [index, card] of cards.entries()) {
+      const visible = value === "all" || matches(index, value);
+      card.hidden = !visible;
       if (visible) count++;
     }
     status.classList.toggle("visually-hidden", count > 0);
     if (count) status.textContent = `${count} ${count === 1 ? "project" : "projects"} shown.`;
-    else status.textContent = value === "all" ? "No personal work yet." : `No ${disciplineLabels[value]} projects yet.`;
+    else status.textContent = emptyMessage(value);
   }
 
   filter.addEventListener("change", (event) => applyFilter(event.target.value));
   applyFilter(filter.querySelector("input:checked").value);
+}
+
+function renderPersonalArchive() {
+  const cards = archive.map(renderArchive);
+  document.getElementById("archive-items").append(...cards);
+  bindCardFilter("archive-filter", "archive-status", cards,
+    (index, value) => archive[index].disciplines?.includes(value),
+    (value) => value === "all" ? "No personal work yet." : `No ${disciplineLabels[value]} projects yet.`);
 }
 
 function appendParagraphs(container, body) {
@@ -258,7 +271,7 @@ function renderProjectPage(container) {
   document.title = `${project.title} — ${profile.name}`;
   if (project.featured) {
     document.querySelector(".project-back").href = "./index.html#featured-work";
-    document.getElementById("project-back-label").textContent = "Back to Shipped & Featured";
+    document.getElementById("project-back-label").textContent = "Back to Projects";
   }
   const overview = element("section", "project-overview");
   overview.id = "overview";
