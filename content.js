@@ -1,0 +1,132 @@
+// Edit the site here. Use ./assets/... for files in this repository.
+// Give each image a concise alt description, and set placeholder to false
+// once it shows your own work. Add more objects to any of the lists.
+window.portfolio = {
+  profile: {
+    name: "Mailen Cruz",
+    role: "Game Environment Artist & Technical Artist",
+    intro: "I am here to tell stories through spaces and leave behind traces of life scattered around to help you immerse yourself inside narrative.",
+    email: "mail3n.cruz@gmail.com",
+    socials: [
+      { name: "ArtStation", url: "https://www.artstation.com/mailencruz" },
+      { name: "LinkedIn", url: "https://www.linkedin.com/in/mailen-cruz/" },
+    ],
+    resume: { file: "./assets/resume.pdf", placeholder: true },
+  },
+
+  // Paste a YouTube or Vimeo link, or use a local MP4 or WebM path.
+  demoReel: {
+    title: "Demo reel",
+    url: "",
+    poster: "./assets/images/citadel.webp",
+    captions: "", // Optional WebVTT path for a local video.
+  },
+
+  projects: [
+    {
+      title: "Dragon Kisser",
+      category: "Shipped action RPG",
+      description: "A shipped action RPG. Project images, environment art credits, and a breakdown can be added here.",
+      tools: [], // Add the tools you used as a list of names.
+      link: { label: "View on Steam", url: "https://store.steampowered.com/app/4681880/Dragon_Kisser/" },
+      images: [
+        {
+          src: "./assets/images/citadel.webp",
+          alt: "A fantasy citadel on a jagged ridge beneath a pink sunset",
+          caption: "Citadel vista",
+          placeholder: true,
+        },
+        {
+          src: "./assets/images/gate.webp",
+          alt: "A moss-covered fortress gate with steps and warm lantern light",
+          caption: "Fortress entrance",
+          placeholder: true,
+        },
+        {
+          src: "./assets/images/lighting.webp",
+          alt: "Blue and violet light spilling through ruined stone arches",
+          caption: "Ruins lighting study",
+          placeholder: true,
+        },
+      ],
+    },
+    {
+      title: "Project 02",
+      category: "",
+      description: "",
+      tools: [],
+      images: [
+        {
+          src: "./assets/images/project-alpine.webp",
+          alt: "An isolated weather station on a snowy alpine ridge",
+          caption: "Alpine weather station",
+          placeholder: true,
+        },
+      ],
+    },
+    {
+      title: "Project 03",
+      category: "",
+      description: "",
+      tools: [],
+      images: [
+        {
+          src: "./assets/images/project-terminal.webp",
+          alt: "Sunbeams and hanging vines inside an abandoned railway terminal",
+          caption: "Overgrown railway terminal",
+          placeholder: true,
+        },
+      ],
+    },
+    {
+      title: "Project 04",
+      category: "",
+      description: "",
+      tools: [],
+      images: [
+        {
+          src: "./assets/images/project-desert.webp",
+          alt: "An abandoned relay facility among rust-colored desert cliffs",
+          caption: "Desert relay facility",
+          placeholder: true,
+        },
+      ],
+    },
+  ],
+
+  // Add a YouTube or Vimeo link, or a path to a local MP4 or WebM.
+  // Example entry: { title: "Environment walkthrough", url: "./assets/videos/walkthrough.mp4",
+  //   description: "A flythrough of the environment.", captions: "./assets/videos/walkthrough.vtt" }
+  videos: [],
+
+  archive: [
+    {
+      title: "After the Rain",
+      category: "Lighting study",
+      description: "An industrial corridor lit by warm fixtures and reflected street light.",
+      tools: [],
+      images: [
+        {
+          src: "./assets/images/corridor.webp",
+          alt: "Rain glistening on dark industrial flooring beneath strips of orange light",
+          caption: "Industrial corridor",
+          placeholder: true,
+        },
+      ],
+    },
+    {
+      title: "Salt Ruins",
+      category: "Composition study",
+      description: "Weathered sandstone arches and long shadows across an arid landscape.",
+      tools: [],
+      images: [
+        {
+          src: "./assets/images/ruins.webp",
+          alt: "Warm sandstone arches standing amid desert sand and long blue shadows",
+          caption: "Sandstone ruins",
+          placeholder: true,
+        },
+      ],
+    },
+  ],
+};

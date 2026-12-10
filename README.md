@@ -1,0 +1,36 @@
+# Mailen Cruz portfolio
+
+A static HTML, CSS, and JavaScript site for GitHub Pages. The site uses local fonts, so it needs no package install or build step.
+
+## Edit the portfolio
+
+Open [content.js](content.js) to edit the name, role, bio, email, social links, résumé, demo reel, projects, footage, and archive. Keep the commas and quotation marks when copying entries.
+
+- **Demo reel.** Set `demoReel.url` to a YouTube or Vimeo link or a file such as `./assets/videos/demo-reel.mp4`. Update `demoReel.poster` to change the homepage background and the preview image for local playback. For a local video, set `demoReel.captions` to a WebVTT file if available.
+- **Project artwork.** Replace the three sample project entries below Dragon Kisser with your own projects. Add files to `assets/images/`, update their paths in `projects`, and set each image’s `placeholder` to `false`. Images may include an optional `full` path for higher resolution in the lightbox. Update the `alt` description and `caption` for every new image.
+- **Project credit.** Replace the starter description for Dragon Kisser with your role, contributions, and any relevant production details. Add the actual software to `tools`, such as `["Unreal Engine", "Blender"]` if those are the tools you used. Duplicate a project object to add another project. You can add as many images as needed to its `images` list.
+- **Footage.** Add entries to `videos` with a `title`, `url`, and optional `description`. Use a YouTube watch, share, Shorts, or embed link, a Vimeo video link, or an MP4 or WebM path such as `./assets/videos/walkthrough.mp4`. The videos resize with the page. For a local video, you can set `poster` to an image path and `captions` to a WebVTT file. For hosted video, enable embedding and add captions when you upload it.
+- **Archive.** Replace the example entries with your own experiments, sketches, or studies. Duplicate an entry to add more, using the same fields as the project list. The sample images are generated artwork and are labeled in the site.
+- **Résumé.** Replace `assets/resume.pdf` with the final PDF and set `profile.resume.placeholder` to `false` to remove the on-page label.
+- **Contact.** Your email and both social links are filled in. The email link opens the visitor’s email client. A contact form that delivers messages would require an external service or backend. This site uses the email link so it can run entirely on GitHub Pages.
+
+Use relative paths starting with `./assets/` so links work under a repository prefix, such as `/portfolio/`, as well as at the root of a user site.
+
+## Preview locally
+
+From the repository root, run:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. Press Ctrl+C to stop the server. To test the repository-prefix behavior, run the same command from the repository’s parent directory and open the repository folder from the server.
+
+## Publish on GitHub Pages
+
+1. Commit the site files and push them to `main` on GitHub.
+2. In the repository, go to **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+3. Open the **Actions** tab and run **Deploy portfolio to GitHub Pages** if the initial push ran before Pages was enabled. Subsequent pushes to `main` trigger the workflow automatically.
+4. Open the site using the deployment link in **Settings → Pages**.
+
+The workflow uploads `index.html`, `styles.css`, `script.js`, `content.js`, and the `assets/` directory directly to Pages.

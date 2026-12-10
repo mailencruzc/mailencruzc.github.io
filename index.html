@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15121c">
+  <meta name="description" content="Game environment art and technical art portfolio of Mailen Cruz, featuring the shipped action RPG Dragon Kisser.">
+  <title>Mailen Cruz — Environment Artist &amp; Technical Artist</title>
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./content.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="loader" id="loader" hidden aria-hidden="true">
+    <span class="loader-mark">✳</span>
+    <div class="loader-status"><span>Loading world<span class="loader-dots">...</span></span><span class="loader-track"></span></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Mailen Cruz, home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span data-profile="name">Mailen Cruz</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#footage">Footage</a>
+        <a href="#archive">Archive</a>
+        <a href="#resume">Résumé</a>
+      </nav>
+      <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" id="hero-visual"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="eyebrow hero-role"><span class="status-dot" aria-hidden="true"></span><span data-profile="role">Game Environment Artist &amp; Technical Artist</span></p>
+          <h1 id="hero-title" data-profile="name">Mailen Cruz</h1>
+          <p class="hero-intro" data-profile="intro">I am here to tell stories through spaces and leave behind traces of life scattered around to help you immerse yourself inside narrative.</p>
+          <a class="action action-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+        </div>
+        <section class="hero-reel" aria-labelledby="reel-title">
+          <h2 id="reel-title">Demo reel</h2>
+          <div id="reel-player">
+            <div class="reel-placeholder">
+              <span class="reel-play" aria-hidden="true"></span>
+              <p class="placeholder-label">Reel coming soon</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="work" class="section work-section" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <span class="heading-mark" aria-hidden="true">✳</span>
+        </div>
+        <div id="projects" class="projects"></div>
+      </div>
+    </section>
+
+    <section id="footage" class="section footage-section" aria-labelledby="footage-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="footage-title">Footage</h2>
+        </div>
+        <div id="videos" class="videos"></div>
+      </div>
+    </section>
+
+    <section id="archive" class="section archive-section" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="archive-title">Personal archive</h2>
+          <p>Experiments, sketches, and studies.</p>
+        </div>
+        <div id="archive-items" class="archive-grid"></div>
+      </div>
+    </section>
+
+    <section id="resume" class="resume-section" aria-labelledby="resume-title">
+      <div class="wrap resume-inner">
+        <div>
+          <h2 id="resume-title">Résumé</h2>
+          <p id="resume-note">Placeholder PDF</p>
+        </div>
+        <a class="action action-dark" id="resume-link" href="./assets/resume.pdf" download aria-describedby="resume-note">Download Resume <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title">Let’s talk</h2>
+          <a id="email-link" class="email-link" href="mailto:mail3n.cruz@gmail.com">mail3n.cruz@gmail.com</a>
+        </div>
+        <ul id="social-links" class="social-links"></ul>
+      </div>
+    </section>
+    <noscript><p class="noscript wrap">Enable JavaScript to view project images, footage, and the archive. <a href="https://www.artstation.com/mailencruz">Mailen Cruz on ArtStation</a></p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-profile="name">Mailen Cruz</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <h2 id="lightbox-title"></h2>
+        <button class="icon-button lightbox-close" type="button" aria-label="Close image viewer" autofocus>×</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="icon-button lightbox-prev" type="button" aria-label="Previous image">←</button>
+        <img id="lightbox-image" alt="">
+        <button class="icon-button lightbox-next" type="button" aria-label="Next image">→</button>
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>
