@@ -122,6 +122,13 @@ function artworkButton(project, index) {
   return button;
 }
 
+function labeledList(items, className, label) {
+  const list = element("ul", className);
+  list.setAttribute("aria-label", label);
+  for (const item of items) list.append(element("li", "", item));
+  return list;
+}
+
 function projectCopy(project, className, heading = "h3") {
   const copy = element("div", className);
   if (project.category) copy.append(element("p", "category", project.category));
@@ -134,10 +141,7 @@ function projectCopy(project, className, heading = "h3") {
   if (disciplines.childElementCount) copy.append(disciplines);
   if (project.description) copy.append(element("p", "project-description", project.description));
   if (project.tools?.length) {
-    const tools = element("ul", "tools");
-    tools.setAttribute("aria-label", "Tools used");
-    for (const tool of project.tools) tools.append(element("li", "", tool));
-    copy.append(tools);
+    copy.append(labeledList(project.tools, "tools", "Tools used"));
   }
   if (project.link) copy.append(link(project.link.label, project.link.url, "external-link"));
   return copy;
@@ -382,7 +386,11 @@ function renderBreakdown() {
       const entry = element("li", "breakdown-entry");
       if (shot.time) entry.append(element("p", "category", shot.time));
       entry.append(element("h3", "", shot.title));
+      if (shot.contributions?.length) {
+        entry.append(labeledList(shot.contributions, "breakdown-contributions", "Contributions"));
+      }
       appendParagraphs(entry, shot.description);
+      if (shot.tools?.length) entry.append(labeledList(shot.tools, "tools", "Tools used"));
       entries.append(entry);
     }
     content.append(entries);

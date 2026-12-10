@@ -20,8 +20,51 @@ window.portfolio = {
     url: "https://vimeo.com/1236749383?fl=pl&fe=sh",
     poster: "",
     captions: "", // Optional WebVTT path for a local video.
-    // Add one entry per shot: { time: "00:12", title: "Shot title", description: "What I worked on and who to credit." }
-    breakdown: [],
+    // Each shot can also include a description for additional notes or credits.
+    breakdown: [
+      {
+        time: "00:00:01–00:00:09",
+        title: "Hut Sculpt",
+        contributions: ["Sculpted"],
+        tools: ["Zbrush"],
+      },
+      {
+        time: "00:00:09–00:00:27",
+        title: "Bread Still Life",
+        contributions: ["Modeled", "Textured", "VFX groom", "Lighting and Rendering"],
+        tools: ["Maya", "Arnold", "Substance Painter"],
+      },
+      {
+        time: "00:00:27–00:00:37",
+        title: "SKD Buildings",
+        contributions: ["Modeled", "Layout"],
+        tools: ["Maya", "Houdini", "USD workflow"],
+      },
+      {
+        time: "00:00:37–00:00:41",
+        title: "SKD car",
+        contributions: ["Modeled"],
+        tools: ["Maya"],
+      },
+      {
+        time: "00:00:41–00:00:51",
+        title: "Flan",
+        contributions: ["Modeled", "Textured", "Lighting and Rendering"],
+        tools: ["Maya", "Houdini", "Substance Painter"],
+      },
+      {
+        time: "00:00:51–00:00:59",
+        title: "PhoneBooth",
+        contributions: ["Textured"],
+        tools: ["Maya", "Houdini", "Substance Painter"],
+      },
+      {
+        time: "00:00:59–00:01:03",
+        title: "Scuttle",
+        contributions: ["Modeled the rocks and plants", "Textured rocks and plants", "Layout"],
+        tools: ["Maya", "Houdini", "Substance Painter", "Unreal Engine"],
+      },
+    ],
   },
 
   // Keep each ID unique and stable. Add writeup entries with a heading and body.

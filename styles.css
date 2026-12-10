@@ -518,6 +518,7 @@ img { display: block; max-width: 100%; }
 .breakdown-list { display: grid; gap: 1rem; padding: 0; list-style: none; }
 .breakdown-entry { border-top: 1px solid var(--line); padding-top: 1rem; }
 .breakdown-entry h3 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); }
+.breakdown-contributions { margin-top: .55rem; padding-inline-start: 1.2rem; color: var(--muted); }
 .breakdown-entry p:not(.category) { margin-top: .45rem; color: var(--muted); }
 .lightbox-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; touch-action: pan-y; }
 .lightbox-stage img { grid-column: 2; width: 100%; height: min(65vh, 54vw, 37rem); object-fit: contain; }
