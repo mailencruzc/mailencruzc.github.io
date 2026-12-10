@@ -25,6 +25,11 @@ jobs:
           mkdir -p _site
           cp index.html project.html styles.css script.js content.js _site/
           cp -R assets _site/
+          revision="${GITHUB_SHA:0:12}"
+          for file in styles.css script.js content.js; do
+            sed -i "s|=\"\./$file\"|=\"./$file?v=$revision\"|g" _site/index.html _site/project.html
+          done
+          sed -i "/<\/head>/i\  <meta name=\"portfolio-build\" content=\"$GITHUB_SHA\">" _site/index.html _site/project.html
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
@@ -38,3 +43,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+      - name: Verify the public homepage
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          marker="name=\"portfolio-build\" content=\"$GITHUB_SHA\""
+          for attempt in {1..12}; do
+            if page=$(curl --fail --silent --show-error --location --max-time 10 "${PAGE_URL%/}/?v=${GITHUB_SHA:0:12}") && [[ "$page" == *"$marker"* ]]; then
+              echo "The public homepage is serving revision $GITHUB_SHA."
+              exit 0
+            fi
+            if [[ "$attempt" != 12 ]]; then sleep 5; fi
+          done
+          echo "The public homepage did not return revision $GITHUB_SHA."
+          exit 1
