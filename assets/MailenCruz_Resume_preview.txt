@@ -1,0 +1,56 @@
+Mailen Cruz
+Environment Artist
+Portfolio: https://mailencruz.artstation.com/
+E-mail: mail3n.cruz@gmail.com • LinkedIn: https://www.linkedin.com/in/mailen-cruz/
+Fluent in Spanish and English. • Open to relocation.
+
+Experience
+Technical Artist, Vibe XP, Provo, Utah. (Remote)
+Sep 2026 - Present
+★​ Authored environment and UI shaders based on feedback from the art director and art lead.
+★​ Created unique texture maps to match art direction and stylized references.
+★​ Proactively solved problems and found art solutions to best represent game mechanics alongside the lead game
+programmer.
+Environment Artist, BYU Center for Animation, Provo, Utah.
+Apr 2025 - Present
+Lantern Of Souls - In Development | horror-stealth
+Dragon Kisser - On Steam | action-rpg
+Rookies Award 2026 - Game of the Year - Draft Selection ​
+★​ Modeled, sculpted, UV-mapped, and textured a 7-piece modular architectural kit, 10 hero buildings and a 15-piece
+foliage kit in Maya, ZBrush, and Substance 3D from concept art and photoreal reference.
+★​ Modeled background props from photoreal reference while maintaining consistent proportions and visual style.
+★​ Created UV layouts, baked normal maps, and authored materials for modular architecture and foliage assets.
+★​ Authored a procedural vine tool in Houdini to assist with the foliage kit.
+★​ Address feedback based on critique provided by the art director.
+★​ Rendered in Unreal Engine and Houdini to achieve photo-realistic looks.​
+​
+★​ Set dressed the environment and made adjustments per shot to ensure strong composition.
+★​ Proactively worked with a team to maintain workflow pipelines for multi-disciplinary collaboration.
+Animation Producer, BYU Integrity and Compliance Office, Provo, Utah.
+Mar 2025 - Aug 2025
+★​ Managed end-to-end production timelines for five 1-2 minutes short instructional films made with Adobe’s
+Creative Cloud, delivering high-quality visual assets under tight deadlines.
+★​ Collaborated closely with 3 different university offices; translating complex concepts into organized production
+plans.
+★​ Managed daily production requests, multi-tasking across active projects.
+Teaching Assistant – 3D Graphics, Brigham Young University, Provo, Utah.
+Aug 2024 - Dec 2025
+★​ Led a group of 30 in critique sessions with feedback on visual aesthetics, composition, and storytelling principles.
+★​ Oversaw students in troubleshooting projects that used Maya, Houdini, Substance Designer, Substance Sampler,
+
+Skills & Software
+Core Competencies: Timeline
+Management, Cross-Disciplinary
+Communication, Fast-Paced Team
+Coordination
+
+Production & Pipeline Tools: After
+Effects, Photoshop, Illustrator.
+Maya, Blender, Houdini, Unreal
+Engine. Substance 3D Painter and
+Designer. Trello, Jira, ShotGrid.
+
+Office & Management Suite:
+Microsoft Excel, Word, Google
+Workspace (Gmail, Docs, Sheets,
+Slides).

@@ -11,7 +11,12 @@ window.portfolio = {
       { name: "ArtStation", url: "https://www.artstation.com/mailencruz" },
       { name: "LinkedIn", url: "https://www.linkedin.com/in/mailen-cruz/" },
     ],
-    resume: { file: "./assets/MailenCruz_Resume.pdf", placeholder: true },
+    resume: {
+      file: "./assets/MailenCruz_Resume.pdf",
+      placeholder: false,
+      previewPages: ["./assets/MailenCruz_Resume_preview.webp"],
+      previewText: "./assets/MailenCruz_Resume_preview.txt",
+    },
   },
 
   // Paste a YouTube or Vimeo link, or use a local MP4 or WebM path.

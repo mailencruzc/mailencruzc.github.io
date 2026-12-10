@@ -488,6 +488,10 @@ img { display: block; max-width: 100%; }
 .resume-section { color-scheme: light; background: var(--lime); color: var(--ink); padding-block: clamp(2.3rem, 5vw, 4rem); }
 .resume-inner, .contact-inner, .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.35rem; }
 .resume-inner p { font: 500 .74rem/1.5 var(--mono); text-transform: uppercase; margin-top: .65rem; }
+.resume-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.resume-preview-button { border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.resume-preview-button:hover { background: #f1ffae; }
+.resume-preview-button:focus-visible { outline-color: var(--ink); }
 .action-dark { background: var(--ink); color: var(--text); }
 .action-dark:hover { background: #42304e; }
 .action-dark:focus-visible { outline-color: var(--ink); }
@@ -499,7 +503,7 @@ img { display: block; max-width: 100%; }
 .footer-inner a:hover { color: var(--lime); }
 .noscript { padding-block: 1rem; }
 
-.lightbox, .reel-breakdown {
+.lightbox, .reel-breakdown, .resume-preview {
   background: #211a29;
   color: var(--text);
   border: 1px solid #645573;
@@ -510,11 +514,19 @@ img { display: block; max-width: 100%; }
   width: min(75rem, calc(100% - 1.25rem));
 }
 .reel-breakdown { width: min(44rem, calc(100% - 1.25rem)); }
-.lightbox::backdrop, .reel-breakdown::backdrop { background: #0d0a12e8; }
+.resume-preview { width: min(52rem, calc(100% - 1.25rem)); }
+.lightbox::backdrop, .reel-breakdown::backdrop, .resume-preview::backdrop { background: #0d0a12e8; }
 .lightbox-inner { padding: clamp(.75rem, 2.5vw, 1.5rem); }
 .lightbox-bar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
 .lightbox-bar h2 { font-size: clamp(1.7rem, 4.5vw, 3.2rem); }
 .lightbox-bar .icon-button { flex-shrink: 0; }
+.resume-preview .lightbox-bar { position: sticky; top: 0; z-index: 1; padding-block: .4rem; background: #211a29; }
+.resume-preview details { margin-bottom: .85rem; }
+.resume-preview summary { width: fit-content; color: var(--lime); cursor: pointer; }
+.resume-preview summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.resume-preview pre { margin-block: .75rem 1rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.resume-preview-pages { display: grid; gap: .85rem; }
+.resume-preview-pages img { width: 100%; height: auto; background: white; }
 .breakdown-list { display: grid; gap: 1rem; padding: 0; list-style: none; }
 .breakdown-entry { border-top: 1px solid var(--line); padding-top: 1rem; }
 .breakdown-entry h3 { font-size: clamp(1.6rem, 3.6vw, 2.5rem); }

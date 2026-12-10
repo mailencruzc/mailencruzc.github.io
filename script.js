@@ -406,6 +406,48 @@ function renderBreakdown() {
   overlay.addEventListener("close", () => button.focus());
 }
 
+function renderResume() {
+  const { file, placeholder, previewPages, previewText } = profile.resume;
+  const download = document.getElementById("resume-link");
+  const note = document.getElementById("resume-note");
+  download.href = file;
+  note.hidden = !placeholder;
+  if (placeholder) download.setAttribute("aria-describedby", note.id);
+  if (!previewPages?.length) return;
+
+  const button = document.getElementById("open-resume-preview");
+  const preview = document.getElementById("resume-preview");
+  const pages = document.getElementById("resume-preview-pages");
+  const transcript = document.getElementById("resume-preview-text");
+  if (previewText) {
+    transcript.hidden = false;
+    transcript.querySelector("summary").addEventListener("click", async () => {
+      const text = transcript.querySelector("pre");
+      try {
+        const response = await fetch(previewText);
+        if (!response.ok) throw new Error("Résumé text could not be loaded");
+        text.textContent = await response.text();
+      } catch {
+        text.textContent = "Résumé text is unavailable.";
+      }
+    }, { once: true });
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (!pages.childElementCount) {
+      previewPages.forEach((src, index) => {
+        pages.append(artwork({ src, alt: `Résumé page ${index + 1} of ${previewPages.length}` }));
+      });
+    }
+    preview.showModal();
+  });
+  preview.querySelector("button").addEventListener("click", () => preview.close());
+  preview.addEventListener("click", (event) => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener("close", () => button.focus());
+}
+
 function renderHome() {
   document.title = `${profile.name} — ${profile.role}`;
   const email = document.getElementById("email-link");
@@ -417,12 +459,7 @@ function renderHome() {
     document.getElementById("social-links").append(item);
   }
 
-  const resumeLink = document.getElementById("resume-link");
-  const resumeNote = document.getElementById("resume-note");
-  resumeLink.href = profile.resume.file;
-  resumeNote.hidden = !profile.resume.placeholder;
-  if (resumeNote.hidden) resumeLink.removeAttribute("aria-describedby");
-
+  renderResume();
   document.getElementById("projects").append(...projects.map(renderProject));
   renderPersonalArchive();
   renderReel();
