@@ -38,10 +38,7 @@
       <div class="hero-visual" id="hero-visual"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner wrap">
-        <div class="hero-identity">
-          <p class="eyebrow hero-role"><span class="status-dot" aria-hidden="true"></span><span data-profile="role">Game Environment Artist &amp; Technical Artist</span></p>
-          <h1 id="hero-title" data-profile="name">Mailen Cruz</h1>
-        </div>
+        <h1 class="visually-hidden" id="hero-title" data-profile="name">Mailen Cruz</h1>
         <section class="hero-reel" aria-labelledby="reel-title">
           <h2 id="reel-title">Demo reel</h2>
           <div id="reel-player">
@@ -54,16 +51,14 @@
             <button id="open-reel-breakdown" class="action breakdown-button" type="button" aria-expanded="false" aria-controls="reel-breakdown" hidden>
               Reel Breakdown <span aria-hidden="true">↓</span>
             </button>
-          </div>
-          <section class="reel-breakdown" id="reel-breakdown" aria-labelledby="open-reel-breakdown" tabindex="0" hidden></section>
-        </section>
-        <div class="hero-copy">
-          <p class="hero-intro" data-profile="intro">I am here to tell stories through spaces and leave behind traces of life scattered around to help you immerse yourself inside narrative.</p>
-          <div class="hero-actions">
-            <a class="action action-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
             <button id="open-about" class="action about-button" type="button" aria-haspopup="dialog" aria-controls="about-me" hidden>About Me <span aria-hidden="true">↗</span></button>
+            <a class="external-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
-        </div>
+        </section>
+        <section class="reel-breakdown" id="reel-breakdown" aria-labelledby="breakdown-title" tabindex="0" hidden>
+          <h2 id="breakdown-title">Reel Breakdown</h2>
+          <div id="breakdown-entries"></div>
+        </section>
       </div>
     </section>
 
