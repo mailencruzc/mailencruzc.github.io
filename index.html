@@ -25,6 +25,7 @@
         <span data-profile="name">Mailen Cruz</span>
       </a>
       <nav aria-label="Main navigation">
+        <a href="#demo-reel">Demo Reel</a>
         <a href="#work">Portfolio</a>
         <a href="#archive">Archive</a>
         <a href="#resume">Résumé</a>
@@ -41,8 +42,9 @@
         <div class="hero-identity" id="hero-identity">
           <p class="hero-role" data-profile="role">Game Environment Artist &amp; Technical Artist</p>
           <h1 id="hero-title" data-profile="name">Mailen Cruz</h1>
+          <button id="open-about" class="action about-button" type="button" aria-haspopup="dialog" aria-controls="about-me" hidden>About Me <span aria-hidden="true">↗</span></button>
         </div>
-        <section class="hero-reel" aria-labelledby="reel-title">
+        <section class="hero-reel" id="demo-reel" aria-labelledby="reel-title">
           <h2 id="reel-title">Demo reel</h2>
           <div id="reel-player">
             <div class="reel-placeholder">
@@ -54,7 +56,6 @@
             <button id="open-reel-breakdown" class="action breakdown-button" type="button" aria-expanded="false" aria-controls="reel-breakdown" hidden>
               Reel Breakdown <span aria-hidden="true">↓</span>
             </button>
-            <button id="open-about" class="action about-button" type="button" aria-haspopup="dialog" aria-controls="about-me" hidden>About Me <span aria-hidden="true">↗</span></button>
             <a class="external-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
         </section>
@@ -149,9 +150,9 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span data-profile="name">Mailen Cruz</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <a class="back-to-top" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span>Top</a>
 
   <dialog class="about-dialog" id="about-me" aria-labelledby="about-title">
     <div class="lightbox-inner">
