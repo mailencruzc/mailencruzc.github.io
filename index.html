@@ -27,7 +27,7 @@
       <nav aria-label="Main navigation">
         <a href="#demo-reel">Demo Reel</a>
         <a href="#work">Portfolio</a>
-        <a href="#archive">Archive</a>
+        <a href="#archive">Other Work</a>
         <a href="#resume">Résumé</a>
       </nav>
       <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -110,11 +110,11 @@
     <section id="archive" class="section archive-section" aria-labelledby="archive-title">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="archive-title">Personal archive</h2>
+          <h2 id="archive-title">Other Work</h2>
           <p>Experiments, sketches, and studies.</p>
         </div>
         <fieldset id="archive-filter" class="work-filter" hidden>
-          <legend class="visually-hidden">Filter personal work by discipline</legend>
+          <legend class="visually-hidden">Filter other work by discipline</legend>
           <label><input type="radio" name="archive-discipline" value="all" checked><span>All</span></label>
           <label><input type="radio" name="archive-discipline" value="environment"><span>Environment Art</span></label>
           <label><input type="radio" name="archive-discipline" value="technical"><span>Tech Art</span></label>
@@ -183,6 +183,15 @@
         <pre>Loading résumé text…</pre>
       </details>
       <div id="resume-preview-pages" class="resume-preview-pages"></div>
+    </div>
+  </dialog>
+
+  <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-detail-title">
+    <div class="lightbox-inner">
+      <div class="archive-dialog-actions">
+        <button class="icon-button" type="button" aria-label="Close Other Work details" autofocus>×</button>
+      </div>
+      <article id="archive-detail"></article>
     </div>
   </dialog>
 
