@@ -70,6 +70,13 @@
     </section>
 
     <div id="work">
+      <div class="wrap work-priority">
+        <fieldset id="discipline-priority" class="work-filter" hidden>
+          <legend>Show first</legend>
+          <label><input type="radio" name="discipline-priority" value="environment" checked><span>Environment Art</span></label>
+          <label><input type="radio" name="discipline-priority" value="technical"><span>Tech Art</span></label>
+        </fieldset>
+      </div>
       <section id="selected-work" class="section work-section" aria-labelledby="work-title">
         <div class="wrap">
           <div class="section-heading">
@@ -96,6 +103,23 @@
           <div id="featured-projects" class="featured-projects"></div>
         </div>
       </section>
+
+      <section id="archive" class="section archive-section" aria-labelledby="archive-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="archive-title">Other Work</h2>
+            <p>Experiments, sketches, and studies.</p>
+          </div>
+          <fieldset id="archive-filter" class="work-filter" hidden>
+            <legend class="visually-hidden">Filter other work by discipline</legend>
+            <label><input type="radio" name="archive-discipline" value="all" checked><span>All</span></label>
+            <label><input type="radio" name="archive-discipline" value="environment"><span>Environment Art</span></label>
+            <label><input type="radio" name="archive-discipline" value="technical"><span>Tech Art</span></label>
+          </fieldset>
+          <p id="archive-status" class="visually-hidden" role="status"></p>
+          <div id="archive-items" class="archive-grid"></div>
+        </div>
+      </section>
     </div>
 
     <section id="footage" class="section footage-section" aria-labelledby="footage-title" hidden>
@@ -104,23 +128,6 @@
           <h2 id="footage-title">Footage</h2>
         </div>
         <div id="videos" class="videos"></div>
-      </div>
-    </section>
-
-    <section id="archive" class="section archive-section" aria-labelledby="archive-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="archive-title">Other Work</h2>
-          <p>Experiments, sketches, and studies.</p>
-        </div>
-        <fieldset id="archive-filter" class="work-filter" hidden>
-          <legend class="visually-hidden">Filter other work by discipline</legend>
-          <label><input type="radio" name="archive-discipline" value="all" checked><span>All</span></label>
-          <label><input type="radio" name="archive-discipline" value="environment"><span>Environment Art</span></label>
-          <label><input type="radio" name="archive-discipline" value="technical"><span>Tech Art</span></label>
-        </fieldset>
-        <p id="archive-status" class="visually-hidden" role="status"></p>
-        <div id="archive-items" class="archive-grid"></div>
       </div>
     </section>
 
