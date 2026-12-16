@@ -48,12 +48,13 @@
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <h2 id="lightbox-title"></h2>
-        <button class="icon-button lightbox-close" type="button" aria-label="Close image viewer" autofocus>×</button>
+        <button class="icon-button lightbox-close" type="button" aria-label="Close gallery viewer" autofocus>×</button>
       </div>
       <div class="lightbox-stage">
-        <button class="icon-button lightbox-prev" type="button" aria-label="Previous image">←</button>
+        <button class="icon-button lightbox-prev" type="button" aria-label="Previous media">←</button>
         <img id="lightbox-image" alt="">
-        <button class="icon-button lightbox-next" type="button" aria-label="Next image">→</button>
+        <div id="lightbox-video" hidden></div>
+        <button class="icon-button lightbox-next" type="button" aria-label="Next media">→</button>
       </div>
       <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
     </div>
